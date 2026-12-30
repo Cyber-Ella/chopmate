@@ -23,3 +23,11 @@
 .setup-notice{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:12px;padding:28px;text-align:center;color:#435247;background:#f7f7ef}
 .setup-notice h2{font:800 25px Manrope,sans-serif}.setup-notice p{max-width:560px;font-size:13px;line-height:1.7;color:#778078}
 @media(max-width:600px){.auth-card{padding:25px 21px}.auth-card h1{font-size:24px}}
+
+/* Allergies and pantry editing */
+.allergy-field{border:0;margin:0;padding:0}.allergy-field legend{font-size:12px;font-weight:700;color:#435247;margin-bottom:7px}
+.allergy-picker{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.allergy-picker button{border:1px solid #d6e3d6;background:#fff;color:#2f704c;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:700}
+.allergy-picker button[aria-pressed="true"]{background:#2f704c;color:#fff}
+.allergy-panel p{font-size:13px}
+.modal>label.low-check{display:flex;align-items:center;gap:8px}

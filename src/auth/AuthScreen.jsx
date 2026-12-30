@@ -5,18 +5,24 @@ import {
 } from 'firebase/auth';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
+import AllergyPicker from '../components/AllergyPicker';
 
 export default function AuthScreen() {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [allergies, setAllergies] = useState(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
   async function handleSubmit(event) {
     event.preventDefault();
     setMessage('');
+    if (mode === 'signup' && allergies === null) {
+      setMessage('Choose your food allergies, or tap “None of these”.');
+      return;
+    }
     setBusy(true);
     try {
       if (mode === 'signup') {
@@ -27,11 +33,12 @@ export default function AuthScreen() {
           email: email.trim().toLowerCase(),
           university: '',
           favouriteFoods: [],
-          allergies: [],
+          allergies,
+          allergiesConfirmed: true,
           foodsToAvoid: [],
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
-        });
+        }, { merge: true });
       } else {
         await signInWithEmailAndPassword(auth, email.trim(), password);
       }
@@ -81,6 +88,12 @@ export default function AuthScreen() {
           <label>Password
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} required minLength={6} />
           </label>
+          {mode === 'signup' && (
+            <fieldset className="allergy-field">
+              <legend>Any food allergies?</legend>
+              <AllergyPicker value={allergies} onChange={setAllergies} />
+            </fieldset>
+          )}
           {message && <p className="auth-message" role="alert">{message}</p>}
           <button className="green-button auth-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : 'Log in'}</button>
         </form>
