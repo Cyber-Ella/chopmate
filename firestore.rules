@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, create, update, delete: if isOwner(uid);
+
+      match /pantry/{itemId} {
+        allow read, create, update, delete: if isOwner(uid);
+      }
+
+      match /mealHistory/{mealId} {
+        allow read, create, update, delete: if isOwner(uid);
+      }
+
+      match /mealPlans/{planId} {
+        allow read, create, update, delete: if isOwner(uid);
+      }
+
+      match /shoppingList/{itemId} {
+        allow read, create, update, delete: if isOwner(uid);
+      }
+    }
+
+    // Foodies, chat and Food SOS collections are intentionally not public yet.
+    // Add carefully designed rules before enabling any social feature.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
